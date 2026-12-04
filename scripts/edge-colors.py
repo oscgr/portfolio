@@ -19,7 +19,7 @@ from PIL import Image, ImageFilter
 ROOT = Path(__file__).resolve().parent.parent / "www"
 HTML = ROOT / "index.html"
 
-SEGMENTS = 12  # colour stops per edge
+SEGMENTS = 6   # colour stops per edge
 DEPTH = 0.04   # strip thickness, as a share of the image's short side
 SIZE = 240     # work on a downscaled copy: faster, and averages out noise
 
