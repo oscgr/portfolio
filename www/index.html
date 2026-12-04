@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="fr-FR">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <title>Oscar Grainger — Photographies</title>
+  <meta content="Photographies d'Oscar Grainger." name="description">
+  <link as="image" href="img/photo-1.jpg" rel="preload">
+  <style>
+      @font-face {
+          font-family: "Creato Display";
+          src: url("fonts/CreatoDisplay-Thin.woff2") format("woff2"),
+          url("fonts/CreatoDisplay-Thin.otf") format("opentype");
+          font-weight: 100;
+          font-display: swap;
+      }
+
+      @font-face {
+          font-family: "Creato Display";
+          src: url("fonts/CreatoDisplay-Light.woff2") format("woff2"),
+          url("fonts/CreatoDisplay-Light.otf") format("opentype");
+          font-weight: 300;
+          font-display: swap;
+      }
+
+      :root {
+          --bg: #f4f2ee;
+          --fg: #1a1a1a;
+          --muted: #6e6b64;
+          --pad: clamp(1rem, 4vw, 3rem);
+          --weight: 100;
+          color-scheme: light dark;
+      }
+
+      @media (prefers-color-scheme: dark) {
+          :root {
+              --bg: #111;
+              --fg: #e8e6e1;
+              --muted: #6b6965;
+              --weight: 300;
+          }
+      }
+
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+      }
+
+      html {
+          scroll-snap-type: y proximity;
+          background: var(--bg);
+          color: var(--fg);
+          font: var(--weight) 12px/1.4 "Creato Display", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", sans-serif;
+          letter-spacing: .04em;
+          -webkit-font-smoothing: antialiased;
+      }
+
+      /* Running head: fixed over the photos, colour inverted against
+         whatever is underneath so it stays legible on any photo. */
+      header {
+          position: fixed;
+          inset: 0 0 auto;
+          z-index: 1;
+          display: flex;
+          justify-content: space-between;
+          padding: calc(var(--pad) / 2) var(--pad);
+          color: #fff;
+          mix-blend-mode: difference;
+          pointer-events: none;
+          align-items: baseline;
+          font-weight: 300; /* Light in both modes: Thin is too fine over photos */
+      }
+
+      header a {
+          color: inherit;
+          text-decoration: none;
+          pointer-events: auto;
+          font-size: 10px;
+          text-transform: uppercase;
+          letter-spacing: .32em;
+      }
+
+      header span {
+          opacity: .6;
+          letter-spacing: .08em;
+          font-variant-numeric: tabular-nums;
+      }
+
+      figure {
+          height: 100vh;
+          height: 100svh;
+          scroll-snap-align: start;
+          display: grid;
+          place-items: center;
+          position: relative;
+      }
+
+      /* Edge gradients (colours from scripts/edge-colors.py).
+         Side bands: left/right edge colours, fading out to the page. */
+      figure {
+          background: linear-gradient(to right, var(--bg), transparent 50%, var(--bg)),
+          linear-gradient(to bottom, var(--l)) left / 50% 100% no-repeat,
+          linear-gradient(to bottom, var(--r)) right / 50% 100% no-repeat;
+      }
+
+      /* Top/bottom bands, when the photo is wider than the screen ratio. */
+      figure.v {
+          background: linear-gradient(to bottom, var(--bg), transparent 50%, var(--bg)),
+          linear-gradient(to right, var(--t)) top / 100% 50% no-repeat,
+          linear-gradient(to right, var(--b)) bottom / 100% 50% no-repeat;
+      }
+
+      img {
+          display: block;
+          max-width: 100%;
+          max-height: 100vh;
+          max-height: 100svh;
+          width: auto;
+          height: auto;
+          object-fit: contain;
+          cursor: e-resize;
+          user-select: none;
+          -webkit-user-select: none;
+          -webkit-user-drag: none;
+          -webkit-touch-callout: none;
+      }
+
+      img.prev {
+          cursor: w-resize;
+      }
+
+      figcaption {
+          position: absolute;
+          bottom: var(--pad);
+          right: var(--pad);
+          color: var(--muted);
+      }
+
+      footer {
+          height: 100svh;
+          scroll-snap-align: start;
+          display: grid;
+          place-content: center;
+          gap: .5rem;
+          text-align: center;
+          color: var(--muted);
+          font-weight: 300; /* Light in both modes: Thin is too faint for text */
+          font-size: 13px;
+      }
+
+      footer a {
+          color: var(--fg);
+          text-decoration: none;
+      }
+
+      footer a:hover {
+          text-decoration: underline;
+      }
+  </style>
+</head>
+<body>
+<header>
+  <a href="#">Oscar Grainger</a>
+  <span id="folio">Photographies</span>
+</header>
+
+<main>
+  <figure
+    style="--t: #e9eaee, #ebebed, #ebebed, #ebeaed, #ebebed, #ebebed, #eaeaed, #e1d9d5, #e0dad7, #eae9ed, #eaeaed, #eaeaed; --r: #e9e8ec, #e4e5e9, #e4e5e9, #e3e4e8, #a0847a, #af9483, #b1957b, #a98b70, #b2927f, #9e7964, #88634d, #a58266; --b: #916445, #b99f8c, #ab8d7a, #967765, #906a54, #ad8b75, #9f806d, #ac9383, #a99284, #ac9a90, #b8987f, #a8856c; --l: #e8e9ed, #e8e7ec, #e6e6ea, #e5e5e9, #a68e81, #b69c8a, #b4977d, #b6937a, #b49076, #be9c7b, #a77e67, #9a6e4e">
+    <img alt="Mariages — Photos de couple" height="2000" src="img/photo-1.jpg"
+         width="1714">
+    <figcaption>Mariages — Photos de couple</figcaption>
+  </figure>
+  <figure
+    style="--t: #2ba6c0, #1ca5c1, #22a2bc, #26abc6, #2daec9, #32b0ca, #34afc9, #34aac3, #2cacc6, #27aac4, #29a0b9, #20a2bc; --r: #2b939e, #245724, #193710, #295813, #395519, #345e37, #1d3c36, #213c38, #425e52, #3b4f53, #5c6562, #425559; --b: #3c5258, #405559, #3c4c50, #49595e, #74675d, #585952, #746859, #706357, #534843, #59606d, #38464c, #37464c; --l: #29a5bf, #3aa9c1, #57b2c7, #75baca, #94c3ce, #a9c7cf, #9c9e94, #576a61, #446568, #1f2b31, #4b5556, #394649">
+    <img loading="lazy" alt="Photographie, octobre 2018" height="1714" src="img/photo-2.jpg" width="2000">
+    <figcaption>Projets personnels</figcaption>
+  </figure>
+  <figure
+    style="--t: #fbfdfc, #fbfdfc, #fbfdfc, #fbfdfc, #f8fbfa, #fbfdfc, #fbfdfc, #fafcfb, #fafcfb, #f7faf9, #f5f9f8, #f4f8f7; --r: #f4f8f7, #f0f6f1, #7c7973, #8f8c80, #7b6d5e, #61554e, #767877, #777575, #777474, #757170, #716c6b, #6e6868; --b: #574b44, #777b76, #7e8886, #6b6c6b, #645f5d, #6f6d6b, #6d6765, #161314, #0a080b, #090709, #0d0b0e, #615c5c; --l: #fbfdfc, #fbfcfb, #f4f5f0, #978f80, #5c4b3f, #4e423c, #433a36, #181313, #5c524b, #5f5651, #564a44, #5b4f47">
+    <img alt="Photographie, novembre 2018" height="1714" loading="lazy" src="img/photo-3.jpg"
+         width="2000">
+    <figcaption>Portraits professionnels</figcaption>
+  </figure>
+  <figure
+    style="--t: #475b6b, #37464f, #475b6a, #445869, #415261, #34454f, #3e5054, #293c34, #35504a, #324a47, #253c35, #345248; --r: #3c5d53, #36554f, #253f3b, #254037, #244131, #274536, #1c291e, #252c20, #262f25, #0a180b, #1b311f, #344536; --b: #3c464d, #1a1514, #150e09, #0f0906, #251712, #854f33, #482817, #080504, #151111, #545852, #4e5345, #3e4237; --l: #53697a, #576f80, #465a69, #445666, #6b8497, #708da2, #7792a7, #8b999b, #565f64, #7c838a, #505554, #60747c">
+    <img alt="Photographie, février 2019" height="1600" loading="lazy" src="img/photo-4.jpg"
+         width="2000">
+    <figcaption>Projets personnels — Portraits en extérieur avec lumière naturelle</figcaption>
+  </figure>
+  <figure
+    style="--t: #b2b3b3, #bcbdbc, #c5c6c4, #cccecc, #d3d4d2, #d8d9d6, #dbdbd9, #dcddd8, #dbdcd7, #d8d9d4, #d4d5d0, #d2d3cd; --r: #d3d4ce, #d4d5d0, #d4d5d1, #cfd0ce, #c7c8c7, #bec0c0, #b5b6b9, #acaeb3, #a5a8ae, #9b9da6, #8b8b95, #797883; --b: #7a7883, #82818b, #595e6d, #27364a, #1a2a41, #050a16, #080b15, #0e1d33, #2f476a, #85838d, #81818d, #787883; --l: #b2b3b3, #b8bab9, #bcbdbf, #bcbec0, #b8babd, #b2b5b9, #aeb0b5, #a8abb0, #a4a6ad, #9c9da5, #8e8d96, #7d7c85">
+    <img alt="Photographie, mai 2023" height="2000" loading="lazy" src="img/photo-5.jpg"
+         width="1414">
+    <figcaption>Portraits professionnels</figcaption>
+  </figure>
+  <figure
+    style="--t: #3b703a, #5d7a58, #74936c, #b0b59f, #a1a58e, #367e35, #14441c, #1b6525, #165720, #192d16, #1a311c, #294423; --r: #25361f, #29602b, #1a5b24, #588248, #487c44, #44693b, #678d59, #516f47, #305b32, #15381c, #224526, #275c32; --b: #122517, #080808, #07150c, #13281a, #0c100c, #313f2d, #223825, #3f553a, #142b18, #13311a, #0f2214, #2f6139; --l: #3d793d, #3e7c40, #2d6c33, #3d783f, #1f572a, #315c30, #24512d, #184021, #0c2611, #0a2913, #071a0d, #0c170f">
+    <img alt="Photographie, avril 2019" height="2000" loading="lazy" src="img/photo-6.jpg"
+         width="1714">
+    <figcaption>Projets personnels — Portraits en extérieur</figcaption>
+  </figure>
+  <figure
+    style="--t: #0b1f13, #0d1a13, #182d20, #2d4632, #1c321f, #1f3425, #09110b, #050805, #030503, #030403, #030504, #020603; --r: #020604, #030c05, #040f07, #040704, #050d08, #030303, #030303, #060c09, #08130f, #081313, #243329, #434838; --b: #548760, #709b75, #6c9372, #415947, #414839, #2c3033, #020409, #594f55, #6d6064, #625659, #524749, #545848; --l: #122c1c, #08160c, #183b21, #123120, #0e311c, #0d1f15, #091a12, #0b1310, #0f2318, #183f27, #386645, #538a62">
+    <img alt="Photographie, juin 2019" height="1714" loading="lazy" src="img/photo-7.jpg"
+         width="2000">
+    <figcaption>Projets personnels — Portraits en extérieur</figcaption>
+  </figure>
+  <figure
+    style="--t: #3a332e, #463d36, #534942, #584f46, #5d534a, #665d53, #655c52, #60564d, #594f46, #4e453d, #453e39, #454344; --r: #4a4849, #545252, #605d5d, #6a6666, #73706f, #777574, #767374, #5d5753, #3e3128, #3e2d23, #221a15, #15100d; --b: #1e1811, #281e17, #503f34, #44362e, #403730, #393029, #3e3631, #221914, #2c2621, #191411, #231f1b, #181512; --l: #38322d, #423932, #494039, #554b43, #6b6561, #706a68, #76716f, #3c3029, #3d312a, #15120b, #251f15, #15100b">
+    <img alt="Photographie, mars 2020" height="1714" loading="lazy" src="img/photo-8.jpg"
+         width="2000">
+    <figcaption>Projets personnels — Portraits en extérieur</figcaption>
+  </figure>
+  <figure
+    style="--t: #fcfbf9, #fcfbf9, #fcfbf9, #fcfbf9, #f4ece0, #f5e9d1, #fcfbf8, #fcfbf9, #fcfbf9, #e8e4cf, #464620, #293920; --r: #27351e, #685d34, #737149, #3f4935, #d7c9a2, #e1d1ac, #dfd0ae, #d0be99, #c6ae85, #cbb995, #ccbb95, #c6b48c; --b: #bfa882, #c3ac85, #726b5f, #2d3f4e, #2b3f4d, #324d5c, #253a48, #546b72, #ad936b, #b2946f, #ba9e74, #c2ac82; --l: #fcfbf9, #fbfaf8, #f3f4f2, #ecf1f1, #cbcfcb, #cdbf9a, #ddc9a3, #d3bb91, #cab591, #c6ae8a, #c0aa88, #bda57f">
+    <img alt="Photographie, juillet 2021" height="2000" loading="lazy" src="img/photo-9.jpg"
+         width="1714">
+    <figcaption>Projets personnels — Portraits en extérieur</figcaption>
+  </figure>
+  <figure
+    style="--t: #e0c5b8, #e5cbbf, #e9d1c4, #ead2c5, #ebd2c4, #e6ccbf, #e9cfc1, #ebd2c4, #ebd4c6, #e8d1c1, #e4cebd, #d9c7b2; --r: #adb590, #95b075, #adbd7f, #e1c641, #daca68, #b2c674, #baad2e, #b9c04d, #abba7e, #cbba39, #dbb619, #637449; --b: #4a5f46, #5d6e55, #838f81, #d1c58f, #d49702, #864002, #e5aa02, #899658, #6e8459, #687b4a, #68804f, #697a53; --l: #e3c9bc, #d4c5af, #aab372, #c7c06b, #a5bd82, #b8c370, #acc397, #c0921d, #7c841b, #7a916b, #80937a, #546749">
+    <img alt="Photographie, juillet 2021" height="2000" loading="lazy" src="img/photo-10.jpg"
+         width="1714">
+    <figcaption>Mariages — Portraits</figcaption>
+  </figure>
+  <figure
+    style="--t: #10454e, #0a3844, #02364f, #02557a, #044564, #04080c, #17080d, #84013f, #9a0347, #4e3d45, #424241, #3e3e3e; --r: #3d3d3c, #3f3f3e, #40403f, #424140, #7e174e, #9c0057, #990055, #980153, #a7014d, #ba0150, #b20950, #a20346; --b: #0b1319, #2b211c, #15627b, #015e93, #026592, #113c60, #3f011d, #7a0137, #801343, #784743, #85062d, #99033d; --l: #10434c, #173e45, #0e343d, #052b38, #022f46, #04324b, #03293f, #022135, #262728, #2b1b15, #2c1d17, #10171b">
+    <img alt="Photographie, août 2020" height="2000" loading="lazy" src="img/photo-11.jpg"
+         width="1714">
+    <figcaption>Projets personnels — Portraits en intérieur avec lumière artificielle</figcaption>
+  </figure>
+  <figure
+    style="--t: #595959, #555555, #515151, #4b4b4b, #494949, #484848, #484848, #484848, #484848, #474747, #474747, #474747; --r: #474747, #464646, #464646, #454545, #454545, #434343, #424242, #404040, #3e3e3e, #3a3a3a, #353535, #2a2a2a; --b: #505050, #030303, #060606, #030303, #010101, #010101, #000000, #010101, #020202, #212121, #272727, #232323; --l: #5c5c5c, #616161, #6b6b6b, #757575, #7e7e7e, #868686, #898989, #888888, #838383, #797979, #6a6a6a, #5c5c5c">
+    <img alt="Photographie, juin 2022" height="2000" loading="lazy" src="img/photo-12.jpg"
+         width="1714">
+    <figcaption>Projets personnels — Portraits en intérieur</figcaption>
+  </figure>
+
+  <figure
+    style="--t: #1c0a06, #2e120a, #451c0b, #4c210d, #4c3832, #281410, #5c413a, #492a24, #4c241b, #7d462b, #5c2915, #481a0b; --r: #511e0b, #5f2a13, #6e341a, #8e6955, #b0b1a7, #b0b1a6, #acab9f, #a7a296, #a29d90, #89786b, #836d5f, #7a5e50; --b: #25130d, #a39c8f, #9c907f, #846347, #7d5639, #59351d, #54301a, #968d81, #9f9b90, #9a8c7d, #907c6c, #7f6355; --l: #1e0a06, #230d08, #281009, #361d14, #7e573f, #a37856, #886c54, #685045, #140605, #120502, #0f0301, #200b06">
+    <img alt="Photographie, septembre 2026" height="1333" loading="lazy" src="img/photo-13.jpg"
+         width="2000">
+    <figcaption>Mariages</figcaption>
+  </figure>
+</main>
+
+<footer>
+  <p>Oscar Grainger</p>
+  <p>Bordeaux / Gironde</p>
+  <p><a href="mailto:oscarvgrainger@gmail.com">Email</a></p>
+  <p><a href="https://www.instagram.com/osc.gr/">Instagram</a></p>
+  <p>© 2026</p>
+</footer>
+
+<script>
+  // Diagonal split: top/left half → previous, bottom/right half → next.
+  const isNext = (e, img) => {
+    const r = img.getBoundingClientRect()
+    return (e.clientX - r.left) / r.width + (e.clientY - r.top) / r.height > 1
+  }
+
+  // Bands go left/right or top/bottom depending on photo vs screen ratio.
+  const bands = () => document.querySelectorAll('main img').forEach((img) => {
+    img.closest('figure').classList.toggle('v', img.getAttribute('width') / img.getAttribute('height') > innerWidth / innerHeight)
+  })
+  addEventListener('resize', bands)
+  bands()
+
+  // Running head page number: "04 / 13", updated as pages come into view.
+  const folio = document.getElementById('folio')
+  const pages = [...document.querySelectorAll('main figure')]
+  const pad = (n) => String(n).padStart(2, '0')
+  const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return
+      const i = pages.indexOf(entry.target)
+      folio.textContent = i < 0 ? 'Photographies' : `${pad(i + 1)}`
+    }), { threshold: 0.5 })
+  ;[...pages, document.querySelector('footer')].forEach((el) => observer.observe(el))
+
+  document.querySelectorAll('main img').forEach((img) => {
+    const figure = img.closest('figure')
+
+    img.addEventListener('mousemove', (e) => img.classList.toggle('prev', !isNext(e, img)))
+
+    img.addEventListener('click', (e) => {
+      const target = isNext(e, img) ? figure.nextElementSibling ?? document.querySelector('footer') : figure.previousElementSibling
+      target?.scrollIntoView({ behavior: 'smooth' })
+    })
+
+    img.addEventListener('contextmenu', (e) => e.preventDefault())
+    img.addEventListener('dragstart', (e) => e.preventDefault())
+  })
+</script>
+</body>
+</html>

@@ -1,75 +1,83 @@
-# Nuxt Minimal Starter
+# Portfolio
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Ultra-minimal photography book: one static HTML page, no framework, no build step.
 
-## Setup
+## Structure
 
-Make sure to install dependencies:
-
-```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+```
+www/                 served as-is
+  index.html         the whole site: markup, CSS and a small script
+  img/               web-sized photos (generated, see below)
+  fonts/             Creato Display — Thin (light mode), Light (dark mode); .woff2 + .otf fallback
+scripts/
+  resize-images.py   originals → web-sized copies in www/img/
+  edge-colors.py     photo edge colours → background gradients in index.html
+originals/           full-size photos — keep out of www/ and out of git
 ```
 
-## Development Server
+## Run locally
 
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+```sh
+docker compose up -d          # http://localhost:8080 (nginx:alpine, www/ mounted read-only)
+# or, without Docker:
+npx serve www
 ```
 
-## Production
+Edits to `www/` show up on refresh; no rebuild needed.
 
-Build the application for production:
+## Adding a photo
 
-```bash
-# npm
-npm run build
+1. Put the original in `originals/`.
+2. Make the web copy:
+   ```sh
+   python3 scripts/resize-images.py            # or: … resize-images.py /path/to/folder
+   ```
+   It prints the new `width` / `height` for the `<img>` tag.
+3. Add a page to `<main>` in `www/index.html`:
+   ```html
+   <figure>
+     <img src="img/NAME.jpg" width="…" height="…" alt="What the photo shows" loading="lazy">
+     <figcaption>Caption</figcaption>
+   </figure>
+   ```
+   Only the first photo omits `loading="lazy"` (it is also preloaded in `<head>`).
+4. Generate its background gradient:
+   ```sh
+   python3 scripts/edge-colors.py
+   ```
+   This rewrites the `style="--t: …; --r: …; --b: …; --l: …"` attribute of every `<figure>`. Safe to re-run.
+5. Lint: `pnpm exec eslint www/index.html` (checks for missing `alt`, among others).
 
-# pnpm
-pnpm build
+Both scripts need Python 3 with Pillow (`pip install pillow`).
 
-# yarn
-yarn build
+## Scripts
 
-# bun
-bun run build
-```
+**`resize-images.py`** — for every JPEG in the source folder (default `originals/`):
+long side ≤ 2000 px, JPEG quality 82, rotated upright, **metadata stripped (incl. GPS)**,
+colour profile kept. Name cleaned: `WEB_` prefix dropped, spaces → `-`.
+Skips photos already converted unless the original is newer.
+Tune with `MAX_SIZE` / `QUALITY`.
 
-Locally preview production build:
+**`edge-colors.py`** — samples 12 colours along each edge of each photo.
+`SEGMENTS` = colours per edge (fewer = smoother), `DEPTH` = how far into the photo it samples.
+If a photo shows stripes in its background, lower `SEGMENTS` or raise `DEPTH`.
 
-```bash
-# npm
-npm run preview
+## How the page works
 
-# pnpm
-pnpm preview
+- **Book layout:** one photo per screen, scroll-snap between pages, photo fits the full width or height.
+- **Navigation:** click the bottom/right half of a photo (split along the diagonal) → next;
+  top/left half → previous. Arrow keys and space also work.
+- **Background:** the empty space around a photo is a gradient of its edge colours, fading to the page
+  colour. A small script picks side bands or top/bottom bands depending on photo vs. screen ratio.
+- **Running head:** name + page number, fixed at the top, `mix-blend-mode: difference` so it stays
+  legible over any photo (can fade on mid-grey areas).
+- **Themes:** follows the device's light/dark setting. Body text is Thin in light mode, Light in dark
+  mode; header and footer are always Light for legibility.
+- **Image protection:** no selection, dragging or right-click on photos. Casual deterrent only —
+  screenshots and dev tools still work.
 
-# yarn
-yarn preview
+## Don't forget
 
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+- Keep originals **outside `www/`**: everything in `www/` is publicly downloadable.
+- Add `originals/` to `.gitignore` so large files are never committed.
+- Write real `alt` text for each photo (accessibility).
